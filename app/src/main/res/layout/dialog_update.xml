@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="300dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_clay_dialog"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Ikon Lucu -->
+    <ImageView
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_marginBottom="16dp"
+        android:src="@drawable/ic_update_clay" />
+
+    <!-- Judul -->
+    <TextView
+        android:id="@+id/tv_dialog_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:fontFamily="sans-serif-black"
+        android:text="Hore! Ada Fitur Baru!"
+        android:textAlignment="center"
+        android:textColor="#37474F"
+        android:textSize="20sp" />
+
+    <!-- Pesan -->
+    <TextView
+        android:id="@+id/tv_dialog_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="ASMARA versi terbaru sudah tersedia. Yuk update agar belajarnya makin seru!"
+        android:textAlignment="center"
+        android:textColor="#78909C"
+        android:textSize="14sp" />
+
+    <!-- Tombol Update -->
+    <Button
+        android:id="@+id/btn_dialog_update"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/btn_clay_primary"
+        android:fontFamily="sans-serif-black"
+        android:text="Update Sekarang"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp" />
+
+    <!-- Tombol Nanti -->
+    <Button
+        android:id="@+id/btn_dialog_nanti"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/btn_clay_secondary"
+        android:fontFamily="sans-serif-black"
+        android:text="Nanti Saja"
+        android:textAllCaps="false"
+        android:textColor="#546E7A"
+        android:textSize="16sp" />
+
+</LinearLayout>

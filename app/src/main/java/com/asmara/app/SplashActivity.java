@@ -17,6 +17,16 @@ import com.google.android.material.button.MaterialButton;
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
+import android.app.Dialog;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.widget.Button;
+import android.widget.TextView;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.ValueEventListener;
 
 public class SplashActivity extends AppCompatActivity {
 
@@ -39,6 +49,63 @@ public class SplashActivity extends AppCompatActivity {
         AlphaAnimation fadeIn = new AlphaAnimation(0f, 1f);
         fadeIn.setDuration(800);
         layoutWelcome.startAnimation(fadeIn);
+
+        // Cek Pembaruan OTA (In-App Update)
+        DatabaseReference updateRef = FirebaseDatabase.getInstance("https://asmara-44eec-default-rtdb.asia-southeast1.firebasedatabase.app").getReference("app_config");
+        updateRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot snapshot) {
+                if (snapshot.exists() && !isFinishing()) {
+                    Long latestVersion = snapshot.child("latest_version_code").getValue(Long.class);
+                    String url = snapshot.child("download_url").getValue(String.class);
+                    int currentVersion = 1;
+                    try {
+                        currentVersion = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                    
+                    if (latestVersion != null && latestVersion > currentVersion && url != null) {
+                        Dialog dialog = new Dialog(SplashActivity.this);
+                        dialog.setContentView(R.layout.dialog_update);
+                        dialog.setCancelable(false);
+                        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+
+                        TextView tvTitle = dialog.findViewById(R.id.tv_dialog_title);
+                        TextView tvMessage = dialog.findViewById(R.id.tv_dialog_message);
+                        Button btnUpdate = dialog.findViewById(R.id.btn_dialog_update);
+                        Button btnNanti = dialog.findViewById(R.id.btn_dialog_nanti);
+
+                        tvTitle.setText("Hore! Ada Fitur Baru!");
+                        tvMessage.setText("ASMARA versi terbaru (" + latestVersion + ") sudah tersedia. Yuk update agar belajarnya makin seru!");
+
+                        btnUpdate.setOnClickListener(v -> {
+                            new UpdateManager(SplashActivity.this).downloadAndInstallUpdate(url, String.valueOf(latestVersion));
+                            dialog.dismiss();
+                        });
+
+                        btnNanti.setOnClickListener(v -> dialog.dismiss());
+
+                        dialog.show();
+
+                        // Animasi membal (Overshoot) untuk dialog
+                        View dialogView = dialog.getWindow().getDecorView();
+                        dialogView.setScaleX(0.5f);
+                        dialogView.setScaleY(0.5f);
+                        dialogView.setAlpha(0f);
+                        dialogView.animate()
+                                .scaleX(1f)
+                                .scaleY(1f)
+                                .alpha(1f)
+                                .setDuration(500)
+                                .setInterpolator(new OvershootInterpolator(1.5f))
+                                .start();
+                    }
+                }
+            }
+            @Override
+            public void onCancelled(DatabaseError error) {}
+        });
 
         // ------------------ ANIMASI MASKOT WELCOME ------------------
         ImageView ivMaskotFront = findViewById(R.id.iv_maskot_front);

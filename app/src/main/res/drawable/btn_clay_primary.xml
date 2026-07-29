@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Shadow / Base (3D effect) -->
+    <item android:top="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#E65100" /> <!-- Dark Orange -->
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+    <!-- Top Button Face -->
+    <item android:bottom="6dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFB300" /> <!-- Bright Yellow/Orange -->
+            <corners android:radius="100dp" />
+            <padding
+                android:bottom="12dp"
+                android:left="24dp"
+                android:right="24dp"
+                android:top="12dp" />
+        </shape>
+    </item>
+</layer-list>
