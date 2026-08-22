@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/off_white"
+    android:padding="16dp">
+
+    <!-- Header -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Susun Kerangka Pintu Gedung Papak"
+        android:textColor="@color/primary_dark"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="24dp"/>
+
+    <!-- Pintu Frame -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="270dp"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_composite_16_white"
+        android:padding="8dp">
+
+        <!-- Col 1 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <FrameLayout android:id="@+id/slot_t1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_slot_triangle_left" android:tag="triangle_left"/>
+            <FrameLayout android:id="@+id/slot_s1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_slot" android:tag="square"/>
+            <FrameLayout android:id="@+id/slot_s2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_slot" android:tag="square"/>
+            <FrameLayout android:id="@+id/slot_s3" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_slot" android:tag="square"/>
+        </LinearLayout>
+
+        <!-- Col 2 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.5"
+            android:orientation="vertical">
+            <FrameLayout android:id="@+id/slot_s4" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_slot" android:tag="square"/>
+            <FrameLayout android:id="@+id/slot_r1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3" android:layout_margin="2dp" android:background="@drawable/bg_slot" android:tag="rectangle"/>
+        </LinearLayout>
+
+        <!-- Col 3 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1.5"
+            android:orientation="vertical">
+            <FrameLayout android:id="@+id/slot_s5" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_slot" android:tag="square"/>
+            <FrameLayout android:id="@+id/slot_r2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3" android:layout_margin="2dp" android:background="@drawable/bg_slot" android:tag="rectangle"/>
+        </LinearLayout>
+
+        <!-- Col 4 -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <FrameLayout android:id="@+id/slot_t2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_slot_triangle_right" android:tag="triangle_right"/>
+            <FrameLayout android:id="@+id/slot_s6" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_slot" android:tag="square"/>
+            <FrameLayout android:id="@+id/slot_s7" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_slot" android:tag="square"/>
+            <FrameLayout android:id="@+id/slot_s8" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/bg_slot" android:tag="square"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <Space android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gudang Bentuk (Seret ke atas)"
+        android:textColor="@color/text_medium"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Gudang Bentuk -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@drawable/bg_composite_16_white"
+        android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/drag_triangle"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/ic_shape_triangle"
+            android:tag="triangle"
+            android:layout_margin="8dp"/>
+
+        <ImageView
+            android:id="@+id/drag_square"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/ic_shape_square"
+            android:tag="square"
+            android:layout_margin="8dp"/>
+
+        <ImageView
+            android:id="@+id/drag_rectangle"
+            android:layout_width="60dp"
+            android:layout_height="100dp"
+            android:src="@drawable/ic_shape_rectangle"
+            android:tag="rectangle"
+            android:layout_margin="8dp"/>
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -309,7 +309,7 @@ public class MateriDetailActivity extends AppCompatActivity {
                 });
             }
         } else {
-            android.widget.Toast.makeText(this, "Suara belum tersedia: " + audioName, android.widget.Toast.LENGTH_SHORT).show();
+            android.widget.Toast.makeText(this, "Maaf, suara untuk materi ini belum tersedia.", android.widget.Toast.LENGTH_SHORT).show();
         }
     }
 
