@@ -109,7 +109,7 @@ public class OnboardingActivity extends AppCompatActivity {
 
     private void finishOnboarding(boolean playIntro) {
         // Simpan flag bahwa onboarding sudah selesai
-        SharedPreferences prefs = getSharedPreferences("ASMARA_PREFS", MODE_PRIVATE);
+        SharedPreferences prefs = getSharedPreferences("asmara_prefs", MODE_PRIVATE);
         prefs.edit().putBoolean("isFirstRun", false).apply();
 
         // Buka MainActivity
