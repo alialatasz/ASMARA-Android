@@ -17,7 +17,7 @@ public class MateriDetailActivity extends AppCompatActivity {
     private TextView tvTabPengertian, tvTabCiriciri, tvTabJaring;
     
     private TextView tvTitle, badgePengertian, tvContentPengertian, badgeCiriciri, tvContentCiriciri, badgeJaring, tvContentJaring, tvContentJaring2, tvContentJaring3;
-    private ImageView ivContentPengertian, ivContentJaring, ivContentJaring2, ivContentJaring3;
+    private ImageView ivContentPengertian, ivContentCiriciri, ivContentJaring, ivContentJaring2, ivContentJaring3;
     private View cardJaring2, cardJaring3;
     
     private android.media.MediaPlayer mediaPlayer;
@@ -66,6 +66,7 @@ public class MateriDetailActivity extends AppCompatActivity {
         
         badgeCiriciri = findViewById(R.id.badge_ciriciri);
         tvContentCiriciri = findViewById(R.id.tv_content_ciriciri);
+        ivContentCiriciri = findViewById(R.id.iv_content_ciriciri);
         
         badgeJaring = findViewById(R.id.badge_jaring);
         tvContentJaring = findViewById(R.id.tv_content_jaring);
@@ -122,11 +123,13 @@ public class MateriDetailActivity extends AppCompatActivity {
         if (t.equals("kubus")) {
             tvTitle.setText("Materi Kubus");
             badgePengertian.setText("Pengertian Kubus");
-            IconTextHelper.setContextualIcons(this, tvContentPengertian, "Kubus adalah salah satu bangun ruang sisi datar.\n\nSisi kubus terdiri dari:\n[SQUARE] 6 sisi berbentuk persegi\n\nKubus tersusun dari 6 persegi yang sama persis, lho.");
+            IconTextHelper.setContextualIcons(this, tvContentPengertian, "Kubus adalah salah satu bangun ruang sisi datar.\n\nKubus mempunyai:\n[SQUARE] 6 sisi berbentuk persegi\n[CHECK] 8 titik sudut\n[CHECK] 12 rusuk yang sama panjang\n\nKubus tersusun dari 6 persegi, lho.");
             ivContentPengertian.setImageResource(R.drawable.ic_kubus); // Placeholder
             
-            badgeCiriciri.setText("Karakteristik Kubus");
-            IconTextHelper.setContextualIcons(this, tvContentCiriciri, "Kubus mempunyai:\n[CHECK] 6 sisi persegi\n[CHECK] 8 titik sudut\n[CHECK] 12 rusuk sama panjang\n\n---\n\nCiri-ciri Persegi (Bangun Datar):\n[CHECK] Persegi mempunyai 4 buah sisi.\n[CHECK] Semua sisinya sama panjang.\n[CHECK] Persegi mempunyai 4 buah titik sudut.\n[CHECK] Semua sudutnya berbentuk siku-siku.\n\n[INFO] Ingat!\nSemua sisi persegi memiliki panjang yang sama.");
+            badgeCiriciri.setText("Ayo Mengenal Persegi");
+            IconTextHelper.setContextualIcons(this, tvContentCiriciri, "Jadi, semua bagian kubus berbentuk persegi. Persegi adalah bangun datar.\n\nCiri-ciri Persegi:\n[CHECK] Persegi mempunyai 4 sisi.\n[CHECK] Semua sisinya sama panjang.\n[CHECK] Persegi mempunyai 4 titik sudut.\n[CHECK] Semua sudutnya berbentuk siku-siku.\n\n[INFO] Ingat!\nSemua sisi persegi memiliki panjang yang sama.");
+            ivContentCiriciri.setImageResource(R.drawable.img_persegi);
+            ivContentCiriciri.setVisibility(View.VISIBLE);
             
             badgeJaring.setText("Jaring-jaring Kubus");
             tvContentJaring.setText("Jaring-jaring kubus adalah kubus yang dibuka dan diratakan menjadi bidang datar.");
@@ -135,11 +138,13 @@ public class MateriDetailActivity extends AppCompatActivity {
         } else if (t.equals("balok")) {
             tvTitle.setText("Materi Balok");
             badgePengertian.setText("Pengertian Balok");
-            IconTextHelper.setContextualIcons(this, tvContentPengertian, "Balok adalah salah satu bangun ruang sisi datar.\n\nBalok memiliki 6 sisi yang berbentuk persegi panjang.\n\nBalok tersusun dari total 6 sisi, lho.");
+            IconTextHelper.setContextualIcons(this, tvContentPengertian, "Balok adalah salah satu bangun ruang sisi datar.\n\nBalok mempunyai:\n[RECTANGLE] 6 sisi berbentuk persegi panjang\n[CHECK] 8 titik sudut\n[CHECK] 12 rusuk\n\nBalok tersusun dari 6 persegi panjang, lho.");
             ivContentPengertian.setImageResource(R.drawable.ic_balok); // Placeholder
             
-            badgeCiriciri.setText("Karakteristik Balok");
-            IconTextHelper.setContextualIcons(this, tvContentCiriciri, "Balok mempunyai:\n[CHECK] 6 sisi persegi panjang\n[CHECK] 8 titik sudut\n[CHECK] 12 rusuk\n\n---\n\nCiri-ciri Persegi Panjang:\n[CHECK] Persegi panjang mempunyai 4 buah sisi.\n[CHECK] Persegi panjang mempunyai 4 buah titik sudut.\n[CHECK] Semua sudutnya berbentuk siku-siku.\n[CHECK] Ada 2 sisi panjang.\n[CHECK] Ada 2 sisi pendek.\n\n[INFO] Ingat!\nSisi yang berhadapan memiliki panjang yang sama.");
+            badgeCiriciri.setText("Ayo Mengenal Persegi Panjang");
+            IconTextHelper.setContextualIcons(this, tvContentCiriciri, "Jadi, semua bagian balok berbentuk persegi panjang.\n\nCiri-ciri Persegi Panjang:\n[CHECK] Persegi panjang mempunyai 4 sisi.\n[CHECK] Persegi panjang mempunyai 4 titik sudut.\n[CHECK] Semua sudutnya berbentuk siku-siku.\n[CHECK] Ada 2 sisi panjang.\n[CHECK] Ada 2 sisi pendek.\n\n[INFO] Ingat!\nSisi yang berhadapan memiliki panjang yang sama.");
+            ivContentCiriciri.setImageResource(R.drawable.img_persegipanjang);
+            ivContentCiriciri.setVisibility(View.VISIBLE);
             
             badgeJaring.setText("Jaring-jaring Balok");
             tvContentJaring.setText("Jaring-jaring balok adalah balok yang dibuka dan diratakan menjadi bidang datar.");
@@ -148,11 +153,13 @@ public class MateriDetailActivity extends AppCompatActivity {
         } else if (t.equals("limas") || t.equals("limas segiempat")) {
             tvTitle.setText("Materi Limas Segiempat");
             badgePengertian.setText("Pengertian Limas Segiempat");
-            IconTextHelper.setContextualIcons(this, tvContentPengertian, "Limas segiempat adalah salah satu bangun ruang sisi datar.\n\nLimas segiempat beraturan memiliki:\n[SQUARE] 1 sisi berbentuk persegi (alas)\n[TRIANGLE] 4 sisi berbentuk segitiga (sisi tegak)\n\nLimas ini tersusun dari Persegi dan Segitiga, lho.");
+            IconTextHelper.setContextualIcons(this, tvContentPengertian, "Limas segiempat adalah salah satu bangun ruang sisi datar.\n\nLimas segiempat mempunyai:\n[CHECK] 5 sisi\n[CHECK] 5 titik sudut\n[CHECK] 8 rusuk\n\nSisi limas terdiri dari:\n[SQUARE] 1 sisi berbentuk persegi (alas)\n[TRIANGLE] 4 sisi berbentuk segitiga (sisi tegak)\n\nLimas tersusun dari Persegi dan Segitiga, lho.");
             ivContentPengertian.setImageResource(R.drawable.ic_limas); // Placeholder
             
-            badgeCiriciri.setText("Karakteristik Limas");
-            IconTextHelper.setContextualIcons(this, tvContentCiriciri, "Limas segiempat mempunyai:\n[CHECK] 5 buah sisi\n[CHECK] 5 titik sudut (termasuk 1 titik puncak)\n[CHECK] 8 rusuk\n\n---\n\nCiri-ciri Segitiga:\n[CHECK] Segitiga mempunyai 3 buah sisi.\n[CHECK] Segitiga mempunyai 3 buah titik sudut.\n\n[INFO] Ingat!\nSegitiga selalu memiliki 3 sisi dan 3 titik sudut.");
+            badgeCiriciri.setText("Ayo Mengenal Segitiga");
+            IconTextHelper.setContextualIcons(this, tvContentCiriciri, "Kamu sudah mengenal persegi, mari mengenal segitiga. Segitiga adalah salah satu bangun datar.\n\nCiri-ciri Segitiga:\n[CHECK] Segitiga mempunyai 3 sisi.\n[CHECK] Segitiga mempunyai 3 titik sudut.\n\n[INFO] Ingat!\nSegitiga selalu memiliki 3 sisi dan 3 titik sudut.");
+            ivContentCiriciri.setImageResource(R.drawable.img_segitiga);
+            ivContentCiriciri.setVisibility(View.VISIBLE);
             
             badgeJaring.setText("Jaring-jaring Limas");
             tvContentJaring.setText("Jaring-jaring limas segiempat adalah limas segiempat yang dibuka dan diratakan menjadi bidang datar.");
@@ -197,18 +204,18 @@ public class MateriDetailActivity extends AppCompatActivity {
             
             tvTabJaring.setText("Penerapan");
             badgeJaring.setText("Penerapan di Gedung Papak");
-            tvContentJaring.setText("Bentuk bangun datar sangat banyak diaplikasikan pada desain arsitektur Gedung Papak. Coba perhatikan baik-baik:\n\n1. Pintu Utama (Persegi Panjang & Segitiga)\nBagian daun pintu berbentuk persegi panjang yang memanjang ke atas. Sedangkan di bagian atas pintu biasanya terdapat ornamen tambahan atau lubang angin berbentuk persegi atau segitiga.");
+            tvContentJaring.setText("Bentuk bangun datar sangat banyak diaplikasikan pada desain arsitektur Gedung Papak. Coba perhatikan baik-baik:\n\n1. Pintu Utama (Persegi Panjang & Segitiga)\nBagian daun pintu berbentuk persegi panjang yang memanjang ke atas. Sedangkan di bagian atas pintu biasanya terdapat ornamen tambahan atau lubang angin berbentuk segitiga.");
             setOptimizedImage(R.drawable.img_papak, ivContentJaring);
             
             cardJaring2.setVisibility(View.VISIBLE);
             tvContentJaring2.setVisibility(View.VISIBLE);
-            tvContentJaring2.setText("2. Jendela Gedung (Persegi Panjang & Persegi)\nJendela-jendela bergaya kolonial Belanda di Gedung Papak dirancang sangat tinggi dan lebar membentuk bangun datar persegi panjang. Beberapa ventilasinya juga memiliki pola kotak-kotak (persegi).");
+            tvContentJaring2.setText("2. Jendela Gedung (Persegi Panjang)\nJendela-jendela bergaya kolonial Belanda di Gedung Papak dirancang memanjang ke atas sehingga membentuk bangun datar persegi panjang.");
             ivContentJaring2.setVisibility(View.VISIBLE);
             setOptimizedImage(R.drawable.soal_14, ivContentJaring2);
             
             cardJaring3.setVisibility(View.VISIBLE);
             tvContentJaring3.setVisibility(View.VISIBLE);
-            tvContentJaring3.setText("3. Atap Papak & Lantai (Persegi Panjang & Persegi)\nGedung ini disebut 'Papak' karena atap depannya berbentuk datar/rata. Jika dilihat dari atas, area atap yang rata itu berbentuk persegi panjang. Selain itu, ubin lantai gedung ini menggunakan tegel kuno berbentuk persegi sempurna.");
+            tvContentJaring3.setText("3. Atap Depan Papak (Persegi Panjang)\nGedung ini disebut 'Papak' karena memiliki struktur bidang datar di bagian depan atasnya. Jika kita perhatikan dari arah depan, bidang atap datar tersebut memiliki bentuk persegi panjang.");
             ivContentJaring3.setVisibility(View.VISIBLE);
             setOptimizedImage(R.drawable.img_papak, ivContentJaring3);
             

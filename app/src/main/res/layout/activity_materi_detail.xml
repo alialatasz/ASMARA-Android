@@ -206,7 +206,8 @@
                     <ImageView
                         android:id="@+id/iv_content_pengertian"
                         android:layout_width="match_parent"
-                        android:layout_height="200dp"
+                        android:layout_height="wrap_content"
+                        android:adjustViewBounds="true"
                         android:src="@drawable/soal_1"
                         android:scaleType="fitCenter"/>
                 </LinearLayout>
@@ -254,7 +255,15 @@
                         android:text="Konten karakteristik..."
                         android:textColor="@color/text_dark"
                         android:textSize="16sp"
-                        android:lineSpacingExtra="6dp"/>
+                        android:lineSpacingExtra="6dp"
+                        android:layout_marginBottom="16dp"/>
+                        
+                    <ImageView
+                        android:id="@+id/iv_content_ciriciri"
+                        android:layout_width="150dp"
+                        android:layout_height="150dp"
+                        android:scaleType="fitCenter"
+                        android:visibility="gone"/>
                 </LinearLayout>
             </com.asmara.app.BlurGlassView>
 
@@ -311,7 +320,8 @@
                         <ImageView
                             android:id="@+id/iv_content_jaring"
                             android:layout_width="match_parent"
-                            android:layout_height="200dp"
+                            android:layout_height="wrap_content"
+                            android:adjustViewBounds="true"
                             android:scaleType="fitCenter"/>
                     </LinearLayout>
                 </com.asmara.app.BlurGlassView>
@@ -345,7 +355,8 @@
                         <ImageView
                             android:id="@+id/iv_content_jaring_2"
                             android:layout_width="match_parent"
-                            android:layout_height="200dp"
+                            android:layout_height="wrap_content"
+                            android:adjustViewBounds="true"
                             android:scaleType="fitCenter"
                             android:visibility="gone"/>
                     </LinearLayout>
@@ -379,7 +390,8 @@
                         <ImageView
                             android:id="@+id/iv_content_jaring_3"
                             android:layout_width="match_parent"
-                            android:layout_height="200dp"
+                            android:layout_height="wrap_content"
+                            android:adjustViewBounds="true"
                             android:scaleType="fitCenter"
                             android:visibility="gone"/>
                     </LinearLayout>

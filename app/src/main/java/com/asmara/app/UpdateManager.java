@@ -22,7 +22,9 @@ public class UpdateManager {
 
     public void downloadAndInstallUpdate(String downloadUrl, String version) {
         String fileName = "asmara_update_v" + version + ".apk";
-        String destinationPath = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS) + "/" + fileName;
+        File dir = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+        if (dir != null && !dir.exists()) dir.mkdirs();
+        String destinationPath = dir.getAbsolutePath() + "/" + fileName;
         File file = new File(destinationPath);
         if (file.exists()) {
             file.delete();
@@ -32,7 +34,8 @@ public class UpdateManager {
         request.setTitle("Mengunduh Pembaruan ASMARA");
         request.setDescription("Harap tunggu, ASMARA sedang diperbarui ke Versi " + version);
         request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-        request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName);
+        request.setDestinationInExternalFilesDir(context, Environment.DIRECTORY_DOWNLOADS, fileName);
+        request.setMimeType("application/vnd.android.package-archive");
 
         DownloadManager manager = (DownloadManager) context.getSystemService(Context.DOWNLOAD_SERVICE);
         if (manager == null) {
@@ -41,7 +44,7 @@ public class UpdateManager {
         }
 
         final long downloadId = manager.enqueue(request);
-        Toast.makeText(context, "Mulai mengunduh pembaruan...", Toast.LENGTH_LONG).show();
+        Toast.makeText(context, "Mulai mengunduh pembaruan. Silakan cek panel notifikasi Anda.", Toast.LENGTH_LONG).show();
 
         BroadcastReceiver onComplete = new BroadcastReceiver() {
             public void onReceive(Context ctxt, Intent intent) {
