@@ -233,13 +233,40 @@ public class MainActivity extends AppCompatActivity {
         }
 
         // =====================================================
+        // TOMBOL 8: MENU GURU
+        // =====================================================
+        View btnMenuGuru = findViewById(R.id.btn_menu_guru);
+        if (btnMenuGuru != null) {
+            btnMenuGuru.setOnClickListener(v -> {
+                animateButton(v);
+                android.widget.EditText input = new android.widget.EditText(this);
+                input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD);
+                input.setHint("Masukkan PIN");
+
+                new android.app.AlertDialog.Builder(this)
+                        .setTitle("Akses Panel Guru")
+                        .setMessage("Masukkan PIN rahasia untuk melihat nilai siswa:")
+                        .setView(input)
+                        .setPositiveButton("Masuk", (dialog, which) -> {
+                            String pin = input.getText().toString();
+                            if (pin.equals("1234")) {
+                                Intent intent = new Intent(MainActivity.this, DashboardGuruActivity.class);
+                                startActivity(intent);
+                            } else {
+                                Toast.makeText(MainActivity.this, "PIN Salah!", Toast.LENGTH_SHORT).show();
+                            }
+                        })
+                        .setNegativeButton("Batal", null)
+                        .show();
+            });
+        }
         // TERAPKAN ANIMASI JATUH BERJEJER (SLIDE DOWN)
         // =====================================================
         View[] mainViewsToAnimate = new View[]{
                 btnPetualangan, btnMateri,
                 btnScanQR, btnKuis,
                 btnKoleksi, btnCaraPakai,
-                btnLeaderboard
+                btnLeaderboard, btnMenuGuru
         };
         AnimationHelper.animateStaggeredSlideDown(mainViewsToAnimate, 300, 100);
 

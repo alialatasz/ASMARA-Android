@@ -40,6 +40,21 @@
             android:screenOrientation="portrait"/>
 
         <activity
+            android:name=".DashboardGuruActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+
+        <activity
+            android:name=".KelolaSoalActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+
+        <activity
+            android:name=".EditSoalActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"/>
+
+        <activity
             android:name=".OnboardingActivity"
             android:exported="false"
             android:screenOrientation="portrait"/>

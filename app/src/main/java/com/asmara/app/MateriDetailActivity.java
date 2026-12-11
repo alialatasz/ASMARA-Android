@@ -294,7 +294,12 @@ public class MateriDetailActivity extends AppCompatActivity {
         else if (currentShape.contains("gedung")) shapeName = "gedung";
         else if (currentShape.contains("bangun datar") || currentShape.contains("bangundatar")) shapeName = "bangundatar";
 
-        String audioName = "audio_" + shapeName + "_" + currentTabName;
+        String tabIdentifier = currentTabName;
+        if (shapeName.equals("gedung") && currentTabName.equals("jaring")) {
+            tabIdentifier = "komponen";
+        }
+
+        String audioName = "audio_" + shapeName + "_" + tabIdentifier;
         int resId = getResources().getIdentifier(audioName, "raw", getPackageName());
 
         if (resId == 0) {

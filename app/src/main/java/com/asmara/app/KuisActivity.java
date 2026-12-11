@@ -144,10 +144,16 @@ public class KuisActivity extends AppCompatActivity {
         btnOpsiB.setText("B. " + opsi[1]);
         btnOpsiC.setText("C. " + opsi[2]);
 
-        if (soal.getImageName() != null) {
+        if (soal.getImageName() != null && !soal.getImageName().isEmpty()) {
             ivKuisImage.setVisibility(View.VISIBLE);
-            int imageRes = getResources().getIdentifier(soal.getImageName(), "drawable", getPackageName());
-            if(imageRes != 0) ivKuisImage.setImageResource(imageRes);
+            if (soal.getImageName().startsWith("http")) {
+                com.bumptech.glide.Glide.with(this)
+                    .load(soal.getImageName())
+                    .into(ivKuisImage);
+            } else {
+                int imageRes = getResources().getIdentifier(soal.getImageName(), "drawable", getPackageName());
+                if(imageRes != 0) ivKuisImage.setImageResource(imageRes);
+            }
         } else {
             ivKuisImage.setVisibility(View.GONE);
         }

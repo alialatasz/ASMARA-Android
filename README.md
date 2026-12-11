@@ -139,6 +139,8 @@ _Intip keseruan belajar bersama ASMARA melalui cuplikan layar di bawah ini:_
 
 ## Lisensi 📜
 
+Proyek ini dilisensikan di bawah **MIT License** — lihat file [LICENSE](./LICENSE) untuk detail selengkapnya.
+
 Aplikasi ini dikembangkan untuk tujuan edukasi dan peningkatan mutu pendidikan dasar di Indonesia.
 Dibuat dengan ❤️ untuk anak-anak Nusantara.
 Tim ASMARA. PKM PIMNAS 2026. Universitas Negeri Semarang.

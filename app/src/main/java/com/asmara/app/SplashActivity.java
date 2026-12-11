@@ -57,6 +57,8 @@ public class SplashActivity extends AppCompatActivity {
             }
         }
 
+        SoalRepository.initFirebaseSoal();
+
         // Cek Pembaruan OTA (In-App Update)
         DatabaseReference updateRef = FirebaseDatabase.getInstance("https://asmara-44eec-default-rtdb.asia-southeast1.firebasedatabase.app").getReference("app_config");
         updateRef.addListenerForSingleValueEvent(new ValueEventListener() {

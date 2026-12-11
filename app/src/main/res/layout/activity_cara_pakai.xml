@@ -355,6 +355,160 @@
                 </LinearLayout>
             </com.asmara.app.BlurGlassView>
 
+            <!-- ========== CARA MENGGUNAKAN MENU GURU ========== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cara Menggunakan Menu Guru"
+                app:drawableStartCompat="@drawable/ic_guide_book"
+                app:drawableTint="#FF6F00"
+                android:drawablePadding="12dp"
+                android:textColor="#FF6F00"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <com.asmara.app.BlurGlassView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:glassColor="#FFF8E1"
+                app:glassCornerRadius="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:text="1"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/badge_primary"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Scroll ke bagian paling bawah halaman utama, lalu tekan tombol besar MENU GURU."
+                        android:textColor="@color/text_dark"
+                        android:textSize="14sp"
+                        android:layout_marginStart="16dp"/>
+                </LinearLayout>
+            </com.asmara.app.BlurGlassView>
+
+            <com.asmara.app.BlurGlassView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:glassColor="#FFF8E1"
+                app:glassCornerRadius="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:text="2"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/badge_primary"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Masukkan PIN rahasia pada dialog keamanan yang muncul, lalu tekan Masuk."
+                        android:textColor="@color/text_dark"
+                        android:textSize="14sp"
+                        android:layout_marginStart="16dp"/>
+                </LinearLayout>
+            </com.asmara.app.BlurGlassView>
+
+            <com.asmara.app.BlurGlassView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:glassColor="#FFF8E1"
+                app:glassCornerRadius="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:text="3"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:background="@drawable/badge_primary"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Dashboard Guru menampilkan riwayat nilai kuis siswa secara real-time. Setiap kartu berisi nama, kelas, waktu pengerjaan, jumlah benar/salah, dan skor akhir."
+                        android:textColor="@color/text_dark"
+                        android:textSize="14sp"
+                        android:layout_marginStart="16dp"/>
+                </LinearLayout>
+            </com.asmara.app.BlurGlassView>
+
+            <!-- ========== KELOLA BANK SOAL (CMS) ========== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kelola Bank Soal (Fitur Guru)"
+                app:drawableStartCompat="@drawable/ic_guide_quiz"
+                app:drawableTint="#FF6F00"
+                android:drawablePadding="12dp"
+                android:textColor="#FF6F00"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+            <com.asmara.app.BlurGlassView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp"
+                app:glassColor="#FFF8E1"
+                app:glassCornerRadius="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Guru dapat mengelola soal kuis langsung dari HP tanpa perlu mengubah kode aplikasi:\n\n1. Buka Dashboard Guru, lalu tekan KELOLA BANK SOAL\n\n2. Untuk menambah soal baru: Tekan tombol (+) kuning di pojok kanan bawah\n\n3. Isi pertanyaan, pilihan A/B/C, pilih kunci jawaban, dan tulis penjelasan\n\n4. (Opsional) Unggah gambar pendukung dari galeri HP dengan menekan PILIH DARI GALERI\n\n5. Tekan SIMPAN SOAL — soal baru langsung muncul di HP semua siswa!\n\n6. Untuk mengedit soal, tekan tombol Edit. Untuk menghapus, tekan Hapus\n\n7. Pertama kali: Tahan lama tombol KELOLA BANK SOAL selama 2 detik untuk memindahkan 25 soal bawaan ke cloud"
+                        android:textColor="@color/text_dark"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="4dp"/>
+                </LinearLayout>
+            </com.asmara.app.BlurGlassView>
+
         </LinearLayout>
     </ScrollView>
 

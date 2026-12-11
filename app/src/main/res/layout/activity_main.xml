@@ -460,6 +460,35 @@
                             android:src="@drawable/text_peringkat"/>
                     </LinearLayout>
                 </com.asmara.app.BlurGlassView>
+                <!-- Tombol Menu Guru -->
+                <com.asmara.app.BlurGlassView
+                    android:id="@+id/btn_menu_guru"
+                    android:layout_width="match_parent"
+                    android:layout_height="80dp"
+                    android:layout_marginBottom="32dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:glassColor="#E0E0E0"
+                    app:glassCornerRadius="24dp"
+                    app:blurRadius="20"
+                    app:glassAlpha="0.55">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-black"
+                            android:text="MENU GURU"
+                            android:textColor="@color/text_dark"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.asmara.app.BlurGlassView>
 
             </LinearLayout>
         </LinearLayout>
